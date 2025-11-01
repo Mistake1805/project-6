@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms(Input validation)</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <header>Input Validation</header>
+    <section>
+        <H1>Create Account</H1>
+        <div class="grid">
+            <div>
+                <label for="firstName">First Name</label>
+                <input type="text" placeholder="Enter First Name" id="firstName" >
+            </div>   
+            <div>
+                <label for="lastName">Last Name</label>
+                <input type="text" placeholder="Enter Last Name" id="lastName">
+            </div>
+        </div>
+                <div class="grid">
+            <div>
+                <label for="emailid">Email ID</label>
+                <input type="text" placeholder="Enter Email" id="emailid" >
+            </div>   
+            <div>
+                <label for="phnno">Phone Number</label>
+                <input type="text" placeholder="Enter Phone Number" id="phnno">
+            </div>
+        </div>
+                <div class="grid">
+            <div>
+                <label for="Country">Select your Country*</label>
+                <select id="Country" name="Country ">
+                    <option value="None">Select</option>
+                    <option value="India">India</option>
+                    <option value="USA">United States of America</option>
+                    <option value="China">China</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Russia">Russia</option>
+                </select>
+            </div>   
+            <div>
+                <label for="lastName">Date of Brith</label>
+                <input type="date"   id="dob">
+            </div>
+        </div>
+                <div class="grid">
+            <div>
+                <label for="pass">Enter Password</label>
+                <input type="password" placeholder="Enter Password*" id="pass">
+            </div>   
+            <div>
+                <label for="Cpass">Confirm Password</label>
+                <input type="password" placeholder="Enter Last Name*" id="Cpass">
+            </div>
+        </div>
+    <div class="terms">
+        <input type="checkbox" id="terms"/>
+        <label for="terms">Accept Terms and Condition</label>
+    </div>
+    <button onclick="register()">Register</button>
+    </section>
+    <footer>Designed By Mistake Copyright @ 2025 .All rights reserved</footer>
+</body>
+<script>
+    function register(){
+        firstName.style.border ="";
+        lastName.style.border ="";
+        emailid.style.border ="";
+        phnno.style.border ="";
+        Country.style.border ="";
+        dob.style.border ="";
+        pass.style.border ="";
+        Cpass.style.border ="";
+
+        if(firstName.value == ""){
+            firstName.style.border = "2px solid red";
+            firstName.focus();
+            return;
+        }
+        if(lastName.value == ""){
+           lastName.style.border = "2px solid red";
+           lastNamee.focus();
+            return;
+        }
+        
+        if(emailid.value == ""){
+            emailid.style.border = "2px solid red";
+            emailid.focus();
+            return;
+        }
+        if(phnno.value == ""){
+            phnno.style.border = "2px solid red";
+            phnno.focus();
+            return;
+        }
+        if(Country.value == "" || Country.value=="select" ){
+            Country.style.border = "2px solid red";
+            Country.focus();
+            return;
+        }
+        if(dob.value == ""){
+            dob.style.border = "2px solid red";
+            dob.focus();
+            return;
+        }
+        if(pass.value == "" || pass.value.length < 8){
+            pass.style.border = "2px solid red";
+            pass.focus();
+            alert("Password must Have atleast 8 values")
+            return;
+        }
+        if(Cpass.value != pass.value ){
+            Cpass.style.border = "2px solid red";
+            Cpass.focus();
+            alert("Password Mismatch")
+            return;
+        }
+        if(! terms.checked){
+            terms.style.border = "2px solid red";
+            terms.focus();
+            alert("Accept the Terms and Condition")
+            return;
+        }
+        alert("New Account has been created :)")
+    }
+</script>
+</html>
